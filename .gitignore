@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.zip
+.env
+.env.*
+film-studies/
+DESIGN.md
+assets/SOURCES.md
+assets/google-fonts-source.css
+concept-02/QA.md
+concept-02/qa-notes.json
