@@ -1,10 +1,24 @@
-# Glenfort: three website directions
+# Glenfort website
 
-Client presentation: [View all three concepts](https://polidoridev.github.io/glenfort-concepts/).
+The Glenfort website, built from the Contemporary Studio direction the client chose. Live at [polidoridev.github.io/glenfort-concepts](https://polidoridev.github.io/glenfort-concepts/).
 
-Each concept is a responsive homepage built in plain HTML, CSS and JavaScript, with local photography and fonts. GitHub Pages publishes the root of the `main` branch. Pushing changes to `main` updates the live presentation automatically.
+GitHub Pages publishes the root of the `main` branch, so pushing to `main` updates the live site.
 
-For the best video experience, serve this folder:
+## Pages
+
+| Page | File | What's on it |
+| --- | --- | --- |
+| Home | `index.html` | Scroll-built 3D house hero, approach, selected work, Structures in 3D viewer, process, materials, contact call |
+| Work | `work.html` | Four case studies with sector filters, and an on-site gallery |
+| Process | `process.html` | Design, structural engineering, manufacture and installation; "Play the build"; links into the 3D viewer |
+| About | `about.html` | Family business, values, sustainability |
+| Contact | `contact.html` | Email, phone, address, map link and an enquiry form |
+
+The enquiry form has no form service. Submitting it opens the visitor's own email app with the enquiry written out to info@glenfort.com.
+
+## Running locally
+
+The 3D scenes are ES modules, so the site must be served over HTTP:
 
 ```sh
 python3 serve.py --port 4173
@@ -12,18 +26,27 @@ python3 serve.py --port 4173
 
 Then visit http://127.0.0.1:4173/ .
 
-- **Cinematic Architecture** (`concept-01/index.html`): expansive film, dark architectural palette and large project photography.
-- **Contemporary Studio** (`concept-02/index.html`): light, typographic direction with an asymmetrical hero and project filters.
-- **Natural Legacy** (`concept-03/index.html`): deep forest, expressive serif typography and a craft-led narrative.
+## Structure
 
-These are client presentation homepage concepts. Navigation, scroll-scrubbed video, full-film playback, project filters/accordions and direct contact links work. Project detail links open Glenfort’s existing site.
+```
+index.html, work.html, process.html, about.html, contact.html
+assets/css/site.css        shared styles (tokens, layout, components, responsive)
+assets/js/site.js          menu, scroll reveals, work filters, enquiry form
+assets/js/build-film.js    home hero build and the "Play the build" dialog
+assets/js/plans.js         Structures in 3D viewer
+assets/js/structures.js    procedural models, materials, crane, scaffold, stage lighting
+assets/vendor/three/       three.js r183 (MIT), vendored: nothing loads from a CDN
+assets/*.jpg, logo.svg, manrope.woff2
+```
 
-The shared 15-second architectural film is `assets/glenfort-film.mp4`, generated with Higgsfield from Glenfort’s Hog’s Head clubhouse photograph. A close oak connection locks together, the camera retreats, and roof planes settle into the completed architecture. This is a conceptual architectural animation, not documentary construction footage. Silent intentionally for use as a website background.
+No build step, framework, analytics or external requests. The pages share the same header and footer markup; when changing navigation, update all five files.
 
-Brand imagery and project photography come from Glenfort's supplied assets and existing website. The architectural film uses the [Hog’s Head clubhouse photograph](https://www.glenfort.com/portfolio_item/club-house-hogs-head-golf-club/) as its reference.
+## 3D
 
-No build step, framework, external font requests, analytics, or form service is required. Keep the assets folder beside the three concept folders when moving the presentation.
+- **Hero build:** scrolling builds an oak-frame house: slab, stone walls, oak posts, a crane lift of the feature king-post truss, interior trusses, rafters, slate, glazing and the finished house. It is modelled on the site photograph `assets/truss.jpg`. On wide screens the camera framing shifts to leave room for the headline and the end card. Reduced-motion users see the finished house.
+- **Structures in 3D:** an orbitable viewer with an oak-frame house, a garden building, a large-span glulam hall and an oak entrance canopy (based on `assets/deerpark.jpg`). Views are Complete, Frame, Exploded and Plan (a horizontal section). Hovering the component list highlights each part. Links such as `index.html#structures-hall` open the viewer on a given model.
+- All geometry and textures are procedural. The models are illustrative and are not construction drawings.
 
-## Scroll film
+## Content
 
-Scrolling through each film module advances the video; scrolling upward rewinds it. CSS sticky positioning preserves normal page scrolling. The shared controller is in `assets/scrub.js`. Reduced-motion preferences use a static frame and retain manual full-film playback. The local MP4 is encoded with independent frames for smooth seeking; both the Higgsfield original and website version are 1920×1080 at 24 fps. The headline in Concept 1 fades as scrubbing begins; mobile layouts preserve the full film composition.
+Copy uses only facts verified in `assets/SOURCES.md` (local, not committed). Don't add claims, figures, awards or dates without a source. The photographs `truss.jpg`, `deerpark.jpg` and `interior.jpg` are shown without project credits because their projects aren't confirmed.
